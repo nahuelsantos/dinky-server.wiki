@@ -1,5 +1,3 @@
-# Installation Guide
-
 This guide will walk you through the process of installing and setting up your Dinky Server environment.
 
 ## Prerequisites
