@@ -3,6 +3,7 @@ This document outlines all dependencies between components in the Dinky Server s
 ## Service Dependencies
 
 ```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#ff79c6', 'primaryTextColor': '#f8f8f2', 'primaryBorderColor': '#bd93f9', 'lineColor': '#f8f8f2', 'secondaryColor': '#6272a4', 'tertiaryColor': '#44475a' }}}%%
 graph TD
     %% Core Infrastructure
     Traefik[Traefik Proxy]
@@ -72,10 +73,10 @@ graph TD
     end
     
     %% Styling
-    classDef core fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef mail fill:#bbf,stroke:#333,stroke-width:2px;
-    classDef web fill:#bfb,stroke:#333,stroke-width:2px;
-    classDef monitoring fill:#fbf,stroke:#333,stroke-width:2px;
+    classDef core fill:#ff79c6,stroke:#bd93f9,stroke-width:2px,color:#f8f8f2;
+    classDef mail fill:#8be9fd,stroke:#bd93f9,stroke-width:2px,color:#282a36;
+    classDef web fill:#50fa7b,stroke:#bd93f9,stroke-width:2px,color:#282a36;
+    classDef monitoring fill:#bd93f9,stroke:#ff79c6,stroke-width:2px,color:#f8f8f2;
     
     class Traefik,Cloudflared,Pihole,Portainer core;
     class MailServer,MailAPI mail;
@@ -86,6 +87,7 @@ graph TD
 ## Network Dependencies
 
 ```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#ff79c6', 'primaryTextColor': '#f8f8f2', 'primaryBorderColor': '#bd93f9', 'lineColor': '#f8f8f2', 'secondaryColor': '#6272a4', 'tertiaryColor': '#44475a' }}}%%
 graph TD
     %% Networks
     TraefikNet[traefik_network]
@@ -115,8 +117,8 @@ graph TD
     Monitoring --- TraefikNet
     
     %% Styling
-    classDef network fill:#ddd,stroke:#333,stroke-width:1px;
-    classDef service fill:#bbf,stroke:#333,stroke-width:2px;
+    classDef network fill:#6272a4,stroke:#f8f8f2,stroke-width:1px,color:#f8f8f2;
+    classDef service fill:#8be9fd,stroke:#bd93f9,stroke-width:2px,color:#282a36;
     
     class TraefikNet,MailNet network;
     class Traefik,Cloudflared,Pihole,Portainer,MailServer,MailAPI,Websites,Monitoring service;
@@ -125,6 +127,7 @@ graph TD
 ## Environment Variable Dependencies
 
 ```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#ff79c6', 'primaryTextColor': '#f8f8f2', 'primaryBorderColor': '#bd93f9', 'lineColor': '#f8f8f2', 'secondaryColor': '#6272a4', 'tertiaryColor': '#44475a' }}}%%
 graph TD
     %% Environment Files
     EnvFile[.env File]
@@ -159,8 +162,8 @@ graph TD
     EnvFile --> |GRAFANA_PASSWORD| Grafana
     
     %% Styling
-    classDef env fill:#fbb,stroke:#333,stroke-width:2px;
-    classDef service fill:#bbf,stroke:#333,stroke-width:2px;
+    classDef env fill:#ff5555,stroke:#f8f8f2,stroke-width:2px,color:#f8f8f2;
+    classDef service fill:#8be9fd,stroke:#bd93f9,stroke-width:2px,color:#282a36;
     
     class EnvFile env;
     class Traefik,Cloudflared,Pihole,MailServer,MailAPI,Grafana service;
