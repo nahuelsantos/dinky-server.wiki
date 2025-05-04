@@ -1,5 +1,3 @@
-# Mail Service
-
 This page provides information about the mail service in Dinky Server, including setup, configuration, and troubleshooting.
 
 ## Overview
