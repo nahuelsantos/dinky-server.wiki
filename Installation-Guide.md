@@ -28,80 +28,91 @@ Dinky Server is designed to work on Raspberry Pi OS (Debian-based) or any Debian
 
 ## Installation Steps
 
-### 1. Prepare Your System
+### 1. Run the Initialization Script
 
-Update your system and install Git:
-
-```bash
-sudo apt update
-sudo apt upgrade -y
-sudo apt install -y git curl
-```
-
-### 2. Clone the Repository
+First, run the initialization script to prepare your environment:
 
 ```bash
-git clone https://github.com/nahuelsantos/dinky-server.git
-cd dinky-server
+sudo ./scripts/initialize.sh
 ```
 
-### 3. Initialize the Environment
+This script will:
+- Ensure required packages are installed
+- Set up Docker if not already installed
+- Create necessary directories
+- Configure initial settings
 
-The initialization script will create necessary directories and set proper permissions:
+### 2. Configure Your Environment
 
-```bash
-sudo ./initialize.sh
-```
-
-### 4. Configure Your Environment
-
-Copy the example environment file and edit it with your settings:
+Copy the example environment file and customize it:
 
 ```bash
 cp .env.example .env
-nano .env
 ```
 
-Key settings to update:
+Edit the `.env` file with your information:
+```bash
+# Set your domain information
+DOMAIN_NAME=yourdomain.com
+MAIL_DOMAIN=yourdomain.com
+MAIL_HOSTNAME=mail.yourdomain.com
 
-- `DOMAIN_NAME`: Your primary domain name
-- `MAIL_DOMAIN`: Domain for your mail server
-- `TUNNEL_ID` and `TUNNEL_TOKEN`: Your Cloudflare tunnel credentials
-- `PIHOLE_PASSWORD`: Password for Pi-hole admin interface
-- `GRAFANA_PASSWORD`: Password for Grafana admin interface
+# Configure passwords
+PIHOLE_PASSWORD=choose-a-secure-password
+GRAFANA_PASSWORD=choose-a-secure-password
 
-### 5. Run the Installation Script
+# For Gmail SMTP relay (recommended)
+SMTP_RELAY_USERNAME=your-gmail-account@gmail.com
+SMTP_RELAY_PASSWORD=your-app-password-without-spaces
+```
 
-The installation script provides an interactive menu to select which components you want to install:
+> **Important note about Gmail App Passwords**: When using a Gmail app password, you must enter it without spaces. For example, if Google shows "XXXX XXXX XXXX XXXX", enter it as "XXXXXXXXXXXXXXXX" in your .env file.
+
+### 3. Run the Installation Script
+
+Next, run the main installation script:
 
 ```bash
-sudo ./install.sh
+sudo ./scripts/install.sh
 ```
 
-Follow the prompts to configure your installation. You can choose to install:
+This script will guide you through the installation process interactively.
 
-- Security components (firewall, fail2ban, etc.)
-- Core infrastructure (Traefik, Cloudflared, Pi-hole, Portainer)
-- Mail services
-- Websites (nahuelsantos.com, loopingbyte.com)
-- Monitoring stack
-
-### 6. Test Your Installation
+### 4. Test Your Installation
 
 After installation completes, run the test script to verify everything is working correctly:
 
 ```bash
-sudo ./test.sh
+sudo ./scripts/test.sh
 ```
 
 This script will check all installed components and report any issues.
+
+For more comprehensive testing, you can use:
+
+```bash
+sudo ./scripts/test-all-components.sh
+```
+
+This script includes more detailed tests and has options for testing specific components:
+
+```bash
+# Test only mail services
+sudo ./scripts/test-all-components.sh --mail --verbose
+
+# Test core infrastructure with extra details
+sudo ./scripts/test-all-components.sh --core --verbose
+
+# See all available options
+sudo ./scripts/test-all-components.sh --help
+```
 
 ## Non-Interactive Installation
 
 For automated deployments, you can use the `--auto` flag:
 
 ```bash
-sudo ./install.sh --auto
+sudo ./scripts/install.sh --auto
 ```
 
 This will use either a previously saved configuration or the default settings.
@@ -132,16 +143,16 @@ If you encounter issues during installation:
 4. Check service status with `docker ps`
 5. Review individual service logs with `docker logs <container-name>`
 
-For more detailed troubleshooting, see the [Troubleshooting](./Troubleshooting) wiki page.
+For more detailed troubleshooting, see the [Troubleshooting](Troubleshooting.md) wiki page.
 
 ## Next Steps
 
 After installation, you may want to:
 
-- [Configure mail services](./Mail-Service)
-- [Set up additional websites](./Traffic-Management)
-- [Customize monitoring dashboards](./Monitoring-Stack)
-- [Enable automatic backups](./Backup-and-Recovery)
+- [Configure mail services](Mail-Service.md)
+- [Set up additional websites](Traffic-Management.md)
+- [Customize monitoring dashboards](Monitoring-Stack.md)
+- [Enable automatic backups](Backup-and-Recovery.md)
 
 ## Updating Dinky Server
 
@@ -149,7 +160,7 @@ To update your installation to the latest version:
 
 1. Stop all services:
    ```bash
-   docker-compose down
+   docker compose down
    ```
 
 2. Pull the latest changes:
@@ -159,12 +170,12 @@ To update your installation to the latest version:
 
 3. Reinitialize the environment:
    ```bash
-   sudo ./initialize.sh
+   sudo ./scripts/initialize.sh
    ```
 
 4. Run the installation script again:
    ```bash
-   sudo ./install.sh
+   sudo ./scripts/install.sh
    ```
 
 This will update all components while preserving your configuration. 
